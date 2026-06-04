@@ -9,3 +9,6 @@ __pycache__/
 # OS
 .DS_Store
 Thumbs.db
+
+# 取得手順書（非公開）
+COLLECTION_RUNBOOK.md
