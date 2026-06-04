@@ -1,0 +1,122 @@
+:root{
+  --bg:#f4f6f9;        /* ページ背景 */
+  --panel:#ffffff;     /* カード/テーブル背景 */
+  --line:#e2e6ec;      /* 罫線 */
+  --fg:#1b2330;        /* 本文 */
+  --muted:#6b7484;     /* 補助テキスト */
+  --accent:#2f6df0;    /* UIアクセント(リンク/選択) */
+  --accent-bg:#eaf1ff; /* アクセント淡色 */
+  --plus:#e02828;      /* プラス差枚=赤 */
+  --minus:#1668d8;     /* マイナス差枚=青 */
+  --head:#f0f3f8;      /* テーブル見出し */
+  --shadow:0 1px 3px rgba(20,30,50,.08);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{ -webkit-text-size-adjust:100%; }
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:-apple-system,"Segoe UI",Roboto,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  font-size:15px; line-height:1.55;
+}
+
+/* ヘッダー */
+header{padding:14px 16px 8px; background:var(--panel); border-bottom:1px solid var(--line)}
+h1{font-size:1.1rem; margin:0 0 3px; letter-spacing:.01em}
+.meta{color:var(--muted); font-size:.74rem; margin:0}
+
+/* タブ：画面下部固定（スマホで親指操作しやすい） */
+.tabs{
+  display:flex; gap:6px; padding:8px 10px;
+  position:sticky; top:0; z-index:10;
+  background:var(--panel); border-bottom:1px solid var(--line);
+}
+.tabs button{
+  flex:1; padding:11px 6px; min-height:44px;
+  background:var(--bg); color:var(--muted);
+  border:1px solid var(--line); border-radius:10px;
+  font-size:.9rem; font-weight:600; cursor:pointer;
+}
+.tabs button.active{color:#fff; background:var(--accent); border-color:var(--accent)}
+
+main{padding:12px 12px 32px}
+.tab{display:none}
+.tab.active{display:block}
+
+/* 操作部：スマホでは縦積み */
+.controls{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:12px}
+.controls label{display:flex; align-items:center; gap:6px; color:var(--muted); font-size:.8rem; flex:1 1 100%}
+select,input[type=search],input[type=date]{
+  -webkit-appearance:none; appearance:none;
+  background:var(--panel); color:var(--fg); font-family:inherit;
+  border:1px solid var(--line); border-radius:10px;
+  padding:0 12px; font-size:1rem; width:100%; height:46px; line-height:normal;
+}
+select{flex:1}
+/* iOSのネイティブ日付入力の高さ・縦位置をボタンに揃える */
+input[type=date]{display:flex; align-items:center}
+input[type=date]::-webkit-date-and-time-value{ text-align:left; margin:0; line-height:44px }
+input[type=date]::-webkit-calendar-picker-indicator{ margin-left:auto }
+.daiName{color:var(--accent); font-weight:700; flex:1 1 100%}
+
+/* 日付バー：前日◀ [日付] ▶翌日 ＋ 曜日 */
+.datebar{display:flex; align-items:center; gap:8px; flex:1 1 100%}
+.datebar #dailyDate{flex:1; width:auto}
+.navbtn{
+  flex:0 0 auto; min-width:46px; min-height:46px;
+  background:var(--accent); color:#fff; border:none; border-radius:10px;
+  font-size:1.1rem; cursor:pointer;
+}
+.navbtn:disabled{background:#c7cdd6}
+.wd{flex:0 0 auto; color:var(--muted); font-weight:700; min-width:2.2em; text-align:center}
+.wd.sat{color:var(--minus)} .wd.sun{color:var(--plus)}
+
+/* サマリーカード：スマホ2列 */
+.cards{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-bottom:14px}
+.card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; box-shadow:var(--shadow)}
+.card .label{color:var(--muted); font-size:.72rem}
+.card .val{font-size:1.25rem; font-weight:800; margin-top:3px}
+.card .frac{font-size:.72rem; color:var(--muted); font-weight:600; margin-left:10px; white-space:nowrap}
+@media(min-width:600px){.cards{grid-template-columns:repeat(4,1fr)}}
+
+/* 機種絞り込みチップ（横スクロール） */
+.chips{display:flex; flex-wrap:wrap; gap:6px; padding:0 0 12px; margin-top:-2px}
+.chip{
+  flex:0 0 auto; padding:8px 13px; min-height:38px;
+  border:1px solid var(--line); border-radius:999px;
+  background:var(--panel); color:var(--fg); font-size:.83rem; font-weight:600;
+  white-space:nowrap; cursor:pointer;
+}
+.chip .c{color:var(--muted); font-size:.72rem; font-weight:600; margin-left:5px}
+.chip.active{background:var(--accent); color:#fff; border-color:var(--accent)}
+.chip.active .c{color:#dbe7ff}
+
+/* グラフ */
+.chartwrap{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:14px; height:270px; box-shadow:var(--shadow)}
+.chartwrap canvas{width:100%!important; height:100%!important}
+
+/* テーブル：横スクロール＋見出し固定 */
+.tablewrap{overflow-x:auto; -webkit-overflow-scrolling:touch; background:var(--panel); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow)}
+table{border-collapse:collapse; width:100%; font-size:.85rem}
+th,td{padding:10px 10px; text-align:right; white-space:nowrap; border-bottom:1px solid var(--line)}
+th{position:sticky; top:0; background:var(--head); cursor:pointer; user-select:none; color:var(--muted); font-weight:700}
+th:active{color:var(--accent)}
+/* 機種名は左寄せ＆スクロール時に左固定して見失わない */
+#dailyTable td:nth-child(2),#dailyTable th:nth-child(2),
+#daiTable td:nth-child(2),#daiTable th:nth-child(2),
+#machineTable td:first-child,#machineTable th:first-child{text-align:left}
+#dailyTable td:first-child,#dailyTable th:first-child{
+  position:sticky; left:0; background:var(--panel); z-index:1;
+}
+#dailyTable th:first-child{background:var(--head)}
+/* 機種名列の暴走を防ぐ（通称＋省略表示） */
+#dailyTable td:nth-child(2),#dailyTable th:nth-child(2){max-width:6.5em; overflow:hidden; text-overflow:ellipsis}
+#daiTable td:nth-child(2){max-width:7em; overflow:hidden; text-overflow:ellipsis}
+#machineTable td:first-child,#machineTable th:first-child{max-width:9em; overflow:hidden; text-overflow:ellipsis}
+tbody tr:nth-child(even){background:#fafbfd}
+tbody tr:active{background:var(--accent-bg)}
+td a{color:var(--accent); font-weight:700; text-decoration:none}
+.plus{color:var(--plus); font-weight:700} .minus{color:var(--minus); font-weight:700}
+/* 台別推移の日付列：本文に近いシステム等幅で桁を揃える */
+#daiTable td:first-child{font-family:ui-monospace,"SF Mono","Hiragino Sans",Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; letter-spacing:-.03em; padding-left:7px; padding-right:6px}
+
+footer{padding:18px 16px 28px; color:var(--muted); font-size:.72rem; text-align:center}

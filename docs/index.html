@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>ビックマーチ伊勢崎店 スロットデータ</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>ビックマーチ伊勢崎店 スロットデータ</h1>
+  <p id="meta" class="meta"></p>
+</header>
+
+<nav class="tabs">
+  <button data-tab="daily" class="active">日別データ</button>
+  <button data-tab="dai">台別推移</button>
+  <button data-tab="machine">機種別</button>
+</nav>
+
+<main>
+  <!-- 日別 -->
+  <section id="tab-daily" class="tab active">
+    <div class="controls">
+      <div class="datebar">
+        <button id="dailyPrev" class="navbtn" aria-label="前の日">◀</button>
+        <input id="dailyDate" type="date">
+        <button id="dailyNext" class="navbtn" aria-label="次の日">▶</button>
+        <span id="dailyWd" class="wd"></span>
+      </div>
+      <input id="dailyFilter" type="search" placeholder="機種名・台番号で絞り込み">
+    </div>
+    <div id="dailySummary" class="cards"></div>
+    <div id="dailyChips" class="chips"></div>
+    <div class="tablewrap">
+      <table id="dailyTable">
+        <thead><tr>
+          <th data-k="dai">台番号</th><th data-k="name">機種名</th>
+          <th data-k="g">G数</th><th data-k="diff">差枚</th>
+          <th data-k="bb">BB</th><th data-k="rb">RB</th>
+          <th data-k="comp">合成</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 台別推移 -->
+  <section id="tab-dai" class="tab">
+    <div class="controls">
+      <label>台番号
+        <select id="daiSelect"></select>
+      </label>
+      <label>期間&#x3000;
+        <select id="daiPeriod">
+          <option value="10" selected>直近10日（条件該当日）</option>
+          <option value="30">直近30日（条件該当日）</option>
+          <option value="60">直近60日（条件該当日）</option>
+          <option value="9999">全期間</option>
+        </select>
+      </label>
+      <label>曜日&#x3000;
+        <select id="daiWd">
+          <option value="">すべて</option>
+          <option value="we">土日のみ</option>
+          <option value="wd">平日のみ</option>
+        </select>
+      </label>
+      <label>つく日
+        <select id="daiDigit">
+          <option value="">指定なし</option>
+          <option value="0">0のつく日</option>
+          <option value="1">1のつく日</option>
+          <option value="2">2のつく日</option>
+          <option value="3">3のつく日</option>
+          <option value="4">4のつく日</option>
+          <option value="5">5のつく日</option>
+          <option value="6">6のつく日</option>
+          <option value="7">7のつく日</option>
+          <option value="8">8のつく日</option>
+          <option value="9">9のつく日</option>
+        </select>
+      </label>
+      <label>指定日
+        <select id="daiDay"><option value="">指定なし</option></select>
+      </label>
+      <span id="daiName" class="daiName"></span>
+    </div>
+    <div class="chartwrap"><canvas id="daiChart"></canvas></div>
+    <div class="tablewrap">
+      <table id="daiTable">
+        <thead><tr>
+          <th>日付</th><th>機種名</th><th>G数</th><th>差枚</th>
+          <th>BB</th><th>RB</th><th>合成</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 機種別 -->
+  <section id="tab-machine" class="tab">
+    <div class="controls">
+      <input id="machineFilter" type="search" placeholder="機種名で絞り込み">
+    </div>
+    <div class="tablewrap">
+      <table id="machineTable">
+        <thead><tr>
+          <th data-k="name">機種名</th><th data-k="avg_diff">平均差枚</th>
+          <th data-k="win_rate">勝率%</th><th data-k="days">台日数</th>
+          <th data-k="total_diff">総差枚</th><th data-k="total_games">総G数</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>データ出典: アナスロ (ana-slo.com) ／ 個人用・分析目的</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
