@@ -105,6 +105,22 @@ let dailyChip = null;                       // 選択中の機種(通称)。null
 let dailyMajor = new Set();                  // メジャー機種(11台以上)の通称集合
 const WD = '日月火水木金土';
 
+function renderDailyCards(rows) {
+  const n = rows.length;
+  const td = rows.reduce((s, r) => s + (r.diff || 0), 0);
+  const wins = rows.reduce((s, r) => s + ((r.diff || 0) > 0 ? 1 : 0), 0);
+  const avg = n ? td / n : 0;
+  const wr = n ? wins / n * 100 : 0;
+  const cards = [
+    ['台数', fmt(n), null],
+    ['総差枚', diffStr(td), td],
+    ['平均差枚', diffStr1(avg), avg],
+    ['勝率', `${wr.toFixed(1)}%<span class="frac">${fmt(wins)}/${fmt(n)}台</span>`, null],
+  ];
+  $('#dailySummary').innerHTML = cards.map(([l, v, cv]) =>
+    `<div class="card"><div class="label">${l}</div><div class="val ${cv == null ? '' : signCls(cv)}">${v}</div></div>`).join('');
+}
+
 function buildDailyChips() {
   const counts = {};
   for (const r of dailyRows) { const k = nick(r.name); counts[k] = (counts[k] || 0) + 1; }
@@ -173,13 +189,6 @@ async function loadDaily() {
   wdEl.className = 'wd' + (wdi === 6 ? ' sat' : wdi === 0 ? ' sun' : '');
   const data = await getJSON(`data/daily/${date}.json`);
   dailyRows = data.rows;
-  const s = data.summary;
-  $('#dailySummary').innerHTML = [
-    ['台数', fmt(s.machines)],
-    ['総差枚', diffStr(s.total_diff)],
-    ['平均差枚', diffStr(s.avg_diff)],
-    ['勝率', `${s.win_rate}%<span class="frac">${fmt(s.wins)}/${fmt(s.machines)}台</span>`],
-  ].map(([l, v]) => `<div class="card"><div class="label">${l}</div><div class="val ${l.includes('差枚') ? signCls(s.total_diff) : ''}">${v}</div></div>`).join('');
   buildDailyChips();
   renderDaily();
 }
@@ -191,6 +200,7 @@ function renderDaily() {
     else if (dailyChip) { if (nick(r.name) !== dailyChip) return false; }
     return !q || r.name.toLowerCase().includes(q) || nick(r.name).toLowerCase().includes(q) || String(r.dai).includes(q);
   });
+  renderDailyCards(rows);   // カードは絞り込み後の表示台で計算
   const { k, asc } = dailySort;
   rows.sort((a, b) => {
     let x = a[k], y = b[k];
